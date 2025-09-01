@@ -1,0 +1,47 @@
+#define MAX_STEPS 64
+#define STEP_SIZE 0.02
+
+float3 CameraPosition;   // Camera position in world space
+float3 LightDirection;   // Direction of sunlight
+float4 CloudColor;       // Base color
+float CloudDensityFactor; // Control cloud density
+float3 ObjectPosition; // Position of sphere
+
+// Calc noise
+float SimpleNoise(float3 pos)
+{
+    return frac(sin(dot(pos, float3(12.9898, 78.233, 128.852))) * 43758.5453);
+}
+
+// Calc cloud density at point
+float ComputeCloudDensity(float3 pos)
+{
+    float noiseValue = SimpleNoise(pos);
+    return saturate(noiseValue * CloudDensityFactor);
+}
+
+// Compute color and opacity
+float4 RayMarchCloud(float3 worldPos, float3 viewDir)
+{
+    float3 rayPos = worldPos;
+    float accumulatedOpacity = 0.0;
+    float4 accumulatedColor = float4(0, 0, 0, 0);
+    //Ray march loop
+    for (int step = 0; step < MAX_STEPS; step++)
+    {
+        float density = ComputeCloudDensity(rayPos);
+
+        float4 stepColor = CloudColor * density;
+
+        accumulatedColor.rgb += stepColor.rgb * (1.0 - accumulatedOpacity);
+        accumulatedOpacity += stepColor.a * STEP_SIZE;
+
+        if (accumulatedOpacity >= 1.0)
+            break;
+
+        rayPos += viewDir * STEP_SIZE;
+    }
+    // Return final color and opacity
+    return float4(accumulatedColor.rgb, accumulatedOpacity);
+}
+

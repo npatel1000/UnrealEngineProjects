@@ -1,0 +1,7 @@
+1. Nimai Patel, GN38451.
+2. Laptop: Intel Core i5, NVIDIA GeForce GTX 1650, 8GB RAM)
+PC (building now): AMD Ryzen 7 7700X, GIGABYTE Radeon RX 7700 XT Gaming OC 12GB, 32GB RAM)
+3. The build took approximately 3 days on the laptop.
+4. Everything is working fine. There are no issues as far as I can tell. 
+5. Screenshot: https://drive.google.com/file/d/1doN0yweXGi0O3k7MUxLOIi99sJr5dgU5/view?usp=sharing
+6. Note: Unreal Engine was extremely slow on this laptop. Pushing is very slow as well. To save time, I am only submitting two commits.

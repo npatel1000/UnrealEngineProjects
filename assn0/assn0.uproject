@@ -1,0 +1,22 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "{75EA0B9D-4808-06CC-B2EF-17A73B4A8BBE}",
+	"Category": "",
+	"Description": "",
+	"Modules": [
+		{
+			"Name": "assn0",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "ModelingToolsEditorMode",
+			"Enabled": true,
+			"TargetAllowList": [
+				"Editor"
+			]
+		}
+	]
+}

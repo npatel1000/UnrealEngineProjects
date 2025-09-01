@@ -1,0 +1,3 @@
+1. Import .nhdr files as Volume Texture
+2. Progress bar added (FScopedSlowTask)
+3. https://gyazo.com/8083692ac7abae2d8332fa87a0583225
